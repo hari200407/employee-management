@@ -1,173 +1,21 @@
 
 ---
 import Layout from '../layouts/Layout.astro';
-
-const employees = [
-  { id: 1, name: 'Arun Kumar', email: 'arun@example.com', department: 'Engineering', designation: 'Software Developer', status: 'Active' },
-  { id: 2, name: 'Priya Sharma', email: 'priya@example.com', department: 'Design', designation: 'UI/UX Designer', status: 'Active' },
-  { id: 3, name: 'Rahul Kumar', email: 'rahul@example.com', department: 'Marketing', designation: 'Marketing Executive', status: 'On Leave' },
-  { id: 4, name: 'Sneha Raj', email: 'sneha@example.com', department: 'Engineering', designation: 'Backend Developer', status: 'Active' },
-];
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
 ---
 
 <Layout>
-  <div class="dashboard">
-    <aside class="sidebar">
-      <h2 class="brand">People<span>Hub.</span></h2>
-
-      <p class="menu-label">MAIN MENU</p>
-      <nav>
-        <a href="/" class="nav-link active">▦ &nbsp; Dashboard</a>
-        <a href="#employees" class="nav-link">♙ &nbsp; Employees</a>
-        <a href="#departments" class="nav-link">▤ &nbsp; Departments</a>
-      </nav>
-
-      <div class="sidebar-bottom">
-        <p>Employee Management</p>
-        <small>Version 1.0.0</small>
-      </div>
-    </aside>
-
-    <main class="main-content">
-      <header class="topbar">
-        <div>
-          <p class="breadcrumb">Workspace / Dashboard</p>
-          <h1>Employee Dashboard</h1>
-        </div>
-        <div class="profile">
-          <div class="avatar">A</div>
-          <span>Admin</span>
-        </div>
-      </header>
-
-      <section class="welcome">
-        <div>
-          <h2>Welcome back, Admin! 👋</h2>
-          <p>Here's what's happening with your team today.</p>
-        </div>
-        <button class="add-button" onclick="window.location.href='/employees/new'">
-          + Add Employee
-        </button>
-      </section>
-
-      <section class="stats">
-        <article class="stat-card">
-          <p>Total Employees</p>
-          <h2>{employees.length}</h2>
-          <small>Across all departments</small>
-        </article>
-        <article class="stat-card">
-          <p>Active Employees</p>
-          <h2>{employees.filter(e => e.status === 'Active').length}</h2>
-          <small>Currently working</small>
-        </article>
-        <article class="stat-card">
-          <p>Departments</p>
-          <h2>{new Set(employees.map(e => e.department)).size}</h2>
-          <small>Across the organization</small>
-        </article>
-      </section>
-
-      <section class="employee-section" id="employees">
-        <div class="section-heading">
-          <div>
-            <h2>Employee Directory</h2>
-            <p>Manage and view your team members.</p>
-          </div>
-          <input type="search" placeholder="Search employees..." />
-        </div>
-
-        <div class="table-wrapper">
-          <table>
-            <thead>
-              <tr>
-                <th>EMPLOYEE</th>
-                <th>DEPARTMENT</th>
-                <th>DESIGNATION</th>
-                <th>STATUS</th>
-                <th>ACTION</th>
-              </tr>
-            </thead>
-            <tbody>
-              {employees.map(employee => (
-                <tr>
-                  <td>
-                    <strong>{employee.name}</strong>
-                    <small>{employee.email}</small>
-                  </td>
-                  <td>{employee.department}</td>
-                  <td>{employee.designation}</td>
-                  <td>
-                    <span class:list={['status', employee.status === 'Active' ? 'active-status' : 'leave-status']}>
-                      {employee.status}
-                    </span>
-                  </td>
-                  <td><button class="view-button">View</button></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </main>
-  </div>
+  <main class="site">
+    <Navbar />
+    <Hero />
+  </main>
 </Layout>
 
 <style>
-  :global(*) { box-sizing: border-box; }
-  :global(body) { margin: 0; font-family: Arial, sans-serif; background: #f6f7fb; color: #202333; }
-
-  .dashboard { min-height: 100vh; display: flex; }
-  .sidebar { width: 240px; background: #fff; padding: 30px 20px; border-right: 1px solid #eee; display: flex; flex-direction: column; }
-  .brand { font-size: 25px; margin: 0 0 45px; }
-  .brand span { color: #6758e8; }
-  .menu-label { font-size: 11px; color: #999; font-weight: bold; letter-spacing: 1px; }
-  nav { display: grid; gap: 10px; margin-top: 15px; }
-  .nav-link { padding: 13px; color: #777; text-decoration: none; border-radius: 8px; font-size: 14px; }
-  .nav-link.active { background: #efedff; color: #6758e8; font-weight: bold; }
-  .sidebar-bottom { margin-top: auto; color: #777; font-size: 13px; }
-  .sidebar-bottom small { color: #aaa; }
-
-  .main-content { flex: 1; padding: 35px 45px; min-width: 0; }
-  .topbar { display: flex; align-items: center; justify-content: space-between; }
-  .breadcrumb { font-size: 12px; color: #999; }
-  h1 { font-size: 27px; margin: 8px 0; }
-  .profile { display: flex; align-items: center; gap: 10px; font-size: 14px; }
-  .avatar { background: #6758e8; color: white; width: 35px; height: 35px; border-radius: 50%; display: grid; place-items: center; }
-
-  .welcome { display: flex; justify-content: space-between; align-items: center; margin: 35px 0 25px; }
-  .welcome h2 { font-size: 20px; margin-bottom: 7px; }
-  .welcome p, .section-heading p { color: #888; font-size: 13px; margin: 0; }
-  button { cursor: pointer; border: 0; }
-  .add-button { background: #6758e8; color: white; padding: 13px 18px; border-radius: 7px; }
-
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .stat-card, .employee-section { background: white; border: 1px solid #eee; border-radius: 10px; padding: 22px; }
-  .stat-card p { color: #888; font-size: 13px; margin: 0; }
-  .stat-card h2 { font-size: 29px; margin: 12px 0; }
-  .stat-card small { color: #999; }
-
-  .employee-section { margin-top: 25px; }
-  .section-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; gap: 15px; }
-  .section-heading h2 { font-size: 18px; margin: 0 0 7px; }
-  input { border: 1px solid #e5e5e5; padding: 11px 14px; border-radius: 7px; outline: none; }
-  .table-wrapper { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
-  th { color: #999; font-size: 11px; padding: 14px 10px; border-bottom: 1px solid #eee; }
-  td { padding: 17px 10px; border-bottom: 1px solid #f1f1f1; font-size: 13px; }
-  td small { display: block; color: #999; margin-top: 5px; }
-  .status { padding: 6px 10px; border-radius: 20px; font-size: 11px; }
-  .active-status { color: #18834d; background: #e6f7ee; }
-  .leave-status { color: #b7791f; background: #fff5dc; }
-  .view-button { color: #6758e8; background: none; font-weight: bold; }
-
-  @media (max-width: 800px) {
-    .sidebar { width: 180px; }
-    .main-content { padding: 25px 18px; }
-    .stats { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 550px) {
-    .sidebar { display: none; }
-    .welcome, .section-heading { align-items: flex-start; flex-direction: column; gap: 15px; }
+  .site {
+    min-height: 100vh;
+    background: #090914;
+    color: white;
   }
 </style>

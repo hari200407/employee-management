@@ -1,0 +1,240 @@
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">
+      <span class="dot"></span>
+      DIGITAL INNOVATION STUDIO
+    </div>
+
+    <h1>
+      We turn bold ideas<br />
+      into <span>digital reality.</span>
+    </h1>
+
+    <p class="description">
+      We help ambitious businesses transform their ideas
+      into powerful digital experiences through strategy,
+      technology and creative thinking.
+    </p>
+
+    <div class="actions">
+      <a href="/contact" class="primary-btn">
+        Start a Project <span>↗</span>
+      </a>
+      <a href="/projects" class="secondary-btn">
+        Explore Our Work
+      </a>
+    </div>
+
+    <div class="stats">
+      <div>
+        <h3>25<span>+</span></h3>
+        <p>Projects Delivered</p>
+      </div>
+      <div>
+        <h3>15<span>+</span></h3>
+        <p>Happy Clients</p>
+      </div>
+      <div>
+        <h3>5<span>+</span></h3>
+        <p>Years of Innovation</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="visual">
+    <div class="orb">
+      <div class="orb-inner"></div>
+    </div>
+    <div class="orbit orbit-one"></div>
+    <div class="orbit orbit-two"></div>
+    <div class="visual-label">
+      <span></span> CREATING WHAT'S NEXT
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    max-width: 1240px;
+    min-height: 650px;
+    margin: auto;
+    padding: 100px 30px 80px;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 30px;
+    overflow: hidden;
+  }
+
+  .eyebrow {
+    color: #b3a1ff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    background: #a78bfa;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #a78bfa;
+  }
+
+  h1 {
+    color: white;
+    font-size: clamp(42px, 5.5vw, 70px);
+    line-height: 1.12;
+    letter-spacing: -3px;
+    margin: 30px 0 22px;
+    font-weight: 750;
+  }
+
+  h1 span {
+    background: linear-gradient(90deg, #a78bfa, #5bc0eb);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .description {
+    max-width: 480px;
+    color: #a09eaf;
+    line-height: 1.9;
+    font-size: 15px;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+  }
+
+  .primary-btn {
+    background: #7856e9;
+    padding: 15px 23px;
+    border-radius: 7px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+  }
+
+  .primary-btn:hover {
+    background: #9277f5;
+    transform: translateY(-3px);
+  }
+
+  .primary-btn span { margin-left: 10px; }
+
+  .secondary-btn {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .stats {
+    display: flex;
+    gap: 50px;
+    margin-top: 75px;
+    flex-wrap: wrap;
+  }
+
+  .stats h3 {
+    color: white;
+    font-size: 28px;
+    margin: 0;
+  }
+
+  .stats h3 span { color: #a78bfa; }
+
+  .stats p {
+    color: #888698;
+    font-size: 11px;
+    margin-top: 7px;
+  }
+
+  .visual {
+    min-height: 440px;
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+
+  .orb {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #c4b5fd, #7856e9 35%, #292064 70%, #0a0917);
+    box-shadow: 0 0 100px rgba(120,86,233,.4);
+    animation: float 5s ease-in-out infinite;
+    position: relative;
+    z-index: 2;
+  }
+
+  .orb-inner {
+    position: absolute;
+    inset: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.25);
+  }
+
+  .orbit {
+    position: absolute;
+    border: 1px solid rgba(167,139,250,.25);
+    border-radius: 50%;
+    transform: rotate(-25deg);
+  }
+
+  .orbit-one {
+    width: 420px;
+    height: 170px;
+  }
+
+  .orbit-two {
+    width: 350px;
+    height: 440px;
+    transform: rotate(45deg);
+  }
+
+  .visual-label {
+    position: absolute;
+    bottom: 15px;
+    color: #aaa4bd;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .visual-label span {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #a78bfa;
+    border-radius: 50%;
+    margin-right: 8px;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+  }
+
+  @media(max-width: 850px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding-top: 75px;
+    }
+    .visual { min-height: 350px; }
+    .stats { gap: 30px; }
+  }
+
+  @media(prefers-reduced-motion: reduce) {
+    .orb { animation: none; }
+  }
+</style>
