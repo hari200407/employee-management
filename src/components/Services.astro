@@ -1,0 +1,211 @@
+
+---
+import { services } from '../data/services.js';
+---
+
+<section class="services" id="services">
+  <div class="section-top">
+    <div>
+      <span class="eyebrow">WHAT WE DO</span>
+      <h2>Ideas into <span>impact.</span></h2>
+      <p class="subtitle">
+        We combine strategy, creativity and technology to create
+        meaningful digital experiences.
+      </p>
+    </div>
+
+    <a href="/services" class="view-all">
+      Explore all services ↗
+    </a>
+  </div>
+
+  <div class="service-grid">
+    {services.map((service) => (
+      <article class="service-card">
+        <div class="card-top">
+          <span class="service-icon">{service.icon}</span>
+          <span class="number">{service.number}</span>
+        </div>
+
+        <h3>{service.title}</h3>
+
+        <p>{service.description}</p>
+
+        <div class="tags">
+          {service.tags.map((tag) => (
+            <span>{tag}</span>
+          ))}
+        </div>
+
+        <a
+          href={`/services/${service.slug}`}
+          class="card-link"
+          aria-label={`Explore ${service.title}`}
+        >
+          Explore service <span>↗</span>
+        </a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .services {
+    max-width: 1240px;
+    margin: auto;
+    padding: 100px 30px 120px;
+    color: white;
+  }
+
+  .section-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 25px;
+    margin-bottom: 45px;
+  }
+
+  .eyebrow {
+    color: #a78bfa;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: clamp(36px, 5vw, 52px);
+    letter-spacing: -2px;
+    margin: 17px 0;
+  }
+
+  h2 span {
+    background: linear-gradient(90deg, #a78bfa, #60c5ec);
+    background-clip: text;
+    color: transparent;
+  }
+
+  .subtitle {
+    color: #9998aa;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 470px;
+  }
+
+  .view-all {
+    color: white;
+    font-size: 13px;
+    text-decoration: none;
+    padding-bottom: 8px;
+    white-space: nowrap;
+    transition: color .3s;
+  }
+
+  .view-all:hover {
+    color: #a78bfa;
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .service-card {
+    background: linear-gradient(145deg, #151523, #10101b);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 12px;
+    padding: 32px;
+    min-height: 280px;
+    transition: .35s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(167,139,250,.5);
+    box-shadow: 0 15px 45px rgba(90,65,180,.12);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: rgba(139,92,246,.13);
+    border-radius: 10px;
+    color: #b69cff;
+    font-size: 25px;
+  }
+
+  .number {
+    color: #666477;
+    font-size: 12px;
+  }
+
+  .service-card h3 {
+    margin: 27px 0 12px;
+    font-size: 21px;
+  }
+
+  .service-card p {
+    color: #9998aa;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 440px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .tags span {
+    color: #aaa5bc;
+    background: rgba(255,255,255,.05);
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+  }
+
+  .card-link {
+    display: inline-block;
+    margin-top: 22px;
+    color: #b69cff;
+    font-size: 12px;
+    text-decoration: none;
+    transition: .3s;
+  }
+
+  .card-link:hover {
+    color: #ffffff;
+    transform: translateX(4px);
+  }
+
+  .card-link span {
+    margin-left: 5px;
+  }
+
+  @media(max-width: 700px) {
+    .services {
+      padding: 70px 20px;
+    }
+
+    .section-top {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .service-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

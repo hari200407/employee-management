@@ -1,0 +1,295 @@
+
+---
+import { projects } from '../data/projects.js';
+
+const categories = [
+  'All Projects',
+  'Web Development',
+  'UI/UX Design',
+  'Branding'
+];
+---
+
+<section class="projects" id="projects">
+  <div class="section-header">
+    <div>
+      <span class="eyebrow">SELECTED WORK</span>
+      <h2>Ideas we've brought <span>to life.</span></h2>
+      <p class="subtitle">
+        A selection of projects where creativity meets technology
+        to solve real-world challenges.
+      </p>
+    </div>
+
+    <a href="/projects" class="all-projects">
+      View all projects ↗
+    </a>
+  </div>
+
+  <div class="filters" aria-label="Filter projects">
+    {categories.map((category, index) => (
+      <button
+        type="button"
+        class:list={['filter-btn', { selected: index === 0 }]}
+        data-filter={category}
+        aria-pressed={index === 0 ? 'true' : 'false'}
+      >
+        {category}
+      </button>
+    ))}
+  </div>
+
+  <div class="project-grid">
+    {projects.map((project) => (
+      <article class="project-card" data-category={project.category}>
+        <a href={`/case-studies/${project.slug}`} class="project-image">
+          <img src={project.image} alt={project.title} loading="lazy" />
+          <span class="image-number">{project.number}</span>
+          <span class="image-arrow">↗</span>
+        </a>
+
+        <div class="project-info">
+          <div class="project-meta">
+            <span>{project.category}</span>
+          </div>
+
+          <a href={`/case-studies/${project.slug}`} class="project-title">
+            <h3>{project.title}</h3>
+          </a>
+
+          <p>{project.description}</p>
+
+          <div class="project-tags">
+            {project.tags.map((tag) => <span>{tag}</span>)}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script>
+  const sections = document.querySelectorAll('.projects');
+
+  sections.forEach((section) => {
+    const buttons = section.querySelectorAll<HTMLButtonElement>('.filter-btn');
+    const cards = section.querySelectorAll<HTMLElement>('.project-card');
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const selectedCategory = button.dataset.filter;
+
+        buttons.forEach((item) => {
+          const active = item === button;
+          item.classList.toggle('selected', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+
+        cards.forEach((card) => {
+          const matches =
+            selectedCategory === 'All Projects' ||
+            card.dataset.category === selectedCategory;
+
+          card.hidden = !matches;
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .projects {
+    max-width: 1240px;
+    margin: auto;
+    padding: 100px 30px 120px;
+    color: white;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 25px;
+    margin-bottom: 35px;
+  }
+
+  .eyebrow {
+    color: #a78bfa;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .section-header h2 {
+    font-size: clamp(35px, 5vw, 52px);
+    letter-spacing: -2px;
+    margin: 17px 0;
+  }
+
+  .section-header h2 span {
+    background: linear-gradient(90deg, #a78bfa, #60c5ec);
+    background-clip: text;
+    color: transparent;
+  }
+
+  .subtitle {
+    max-width: 480px;
+    color: #9998aa;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .all-projects {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    white-space: nowrap;
+    padding-bottom: 8px;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .filter-btn {
+    padding: 11px 18px;
+    background: #151523;
+    border: 1px solid rgba(255,255,255,.08);
+    color: #aaa8b8;
+    border-radius: 30px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .25s;
+  }
+
+  .filter-btn:hover,
+  .filter-btn.selected {
+    background: #7856e9;
+    color: white;
+    border-color: #7856e9;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 38px 22px;
+  }
+
+  .project-card[hidden] {
+    display: none;
+  }
+
+  .project-image {
+    display: block;
+    height: 290px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #171525;
+  }
+
+  .project-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s ease;
+  }
+
+  .project-card:hover .project-image img {
+    transform: scale(1.07);
+  }
+
+  .image-number {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    color: white;
+    background: rgba(10,10,20,.7);
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+  }
+
+  .image-arrow {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    background: #7856e9;
+    color: white;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    transition: .3s;
+  }
+
+  .project-card:hover .image-arrow {
+    transform: rotate(45deg);
+  }
+
+  .project-info {
+    padding: 20px 3px 0;
+  }
+
+  .project-meta {
+    color: #a78bfa;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .project-title {
+    text-decoration: none;
+    color: white;
+  }
+
+  .project-title h3 {
+    font-size: 21px;
+    margin: 12px 0;
+  }
+
+  .project-info p {
+    color: #9998aa;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 17px;
+  }
+
+  .project-tags span {
+    color: #aaa5bc;
+    background: #171624;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+  }
+
+  @media(max-width: 700px) {
+    .projects {
+      padding: 70px 20px;
+    }
+
+    .section-header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .project-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .project-image {
+      height: 240px;
+    }
+  }
+</style>

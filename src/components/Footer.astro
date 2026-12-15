@@ -1,0 +1,219 @@
+
+---
+import { services } from '../data/services.js';
+
+const quickLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'About Us', href: '/about' },
+  { label: 'Our Work', href: '/projects' },
+  { label: 'Insights', href: '/blog' },
+  { label: 'Contact', href: '/contact' },
+];
+---
+
+<footer class="footer">
+  <div class="footer-main">
+
+    <div class="footer-brand">
+      <a href="/" class="footer-logo">
+        NEXORA<span>.</span>
+      </a>
+
+      <p>
+        We transform ambitious ideas into meaningful digital
+        experiences through strategy, creativity and technology.
+      </p>
+
+      <a href="/contact" class="footer-cta">
+        Let's build something together <span>↗</span>
+      </a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Explore</h3>
+      {quickLinks.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+    </div>
+
+    <div class="footer-column">
+      <h3>Our Services</h3>
+      {services.map((service) => (
+        <a href={`/services/${service.slug}`}>
+          {service.title}
+        </a>
+      ))}
+    </div>
+
+    <div class="footer-column contact-column">
+      <h3>Get in touch</h3>
+      <p>Have an idea or project in mind?</p>
+      <a href="/contact" class="contact-link">
+        Contact our team ↗
+      </a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© {new Date().getFullYear()} Nexora. All rights reserved.</p>
+
+    <div class="bottom-links">
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+    </div>
+
+    <a href="#top" class="back-top">
+      Back to top ↑
+    </a>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: #0d0d19;
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding: 75px 30px 25px;
+    color: white;
+  }
+
+  .footer-main {
+    max-width: 1180px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1.3fr 1fr;
+    gap: 45px;
+    padding-bottom: 65px;
+  }
+
+  .footer-logo {
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    text-decoration: none;
+  }
+
+  .footer-logo span {
+    color: #a78bfa;
+  }
+
+  .footer-brand p {
+    color: #9290a3;
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 300px;
+    margin: 20px 0;
+  }
+
+  .footer-cta {
+    display: inline-block;
+    color: #b69cff;
+    font-size: 13px;
+    text-decoration: none;
+    margin-top: 12px;
+    transition: .3s;
+  }
+
+  .footer-cta:hover {
+    color: white;
+    transform: translateX(4px);
+  }
+
+  .footer-cta span {
+    margin-left: 8px;
+  }
+
+  .footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .footer-column h3 {
+    color: white;
+    font-size: 15px;
+    margin: 5px 0 10px;
+  }
+
+  .footer-column a {
+    color: #9290a3;
+    font-size: 12px;
+    text-decoration: none;
+    transition: color .25s;
+  }
+
+  .footer-column a:hover {
+    color: #b69cff;
+  }
+
+  .contact-column p {
+    color: #9290a3;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .contact-column .contact-link {
+    color: #b69cff;
+  }
+
+  .footer-bottom {
+    max-width: 1180px;
+    margin: auto;
+    border-top: 1px solid rgba(255,255,255,.09);
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer-bottom p,
+  .footer-bottom a {
+    color: #777588;
+    font-size: 11px;
+    text-decoration: none;
+  }
+
+  .bottom-links {
+    display: flex;
+    gap: 25px;
+  }
+
+  .footer-bottom a:hover {
+    color: white;
+  }
+
+  .back-top {
+    color: #b69cff !important;
+  }
+
+  @media(max-width: 900px) {
+    .footer-main {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+    }
+  }
+
+  @media(max-width: 550px) {
+    .footer {
+      padding: 55px 22px 25px;
+    }
+
+    .footer-main {
+      grid-template-columns: 1fr 1fr;
+      gap: 35px 20px;
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>

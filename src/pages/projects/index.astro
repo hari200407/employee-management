@@ -1,0 +1,166 @@
+
+---
+import Layout from '../../layouts/Layout.astro';
+import Projects from '../../components/Projects.astro';
+---
+
+<Layout title="Our Work | Nexora">
+  <main class="work-page">
+
+    <section class="work-hero">
+      <span class="eyebrow">OUR PORTFOLIO</span>
+
+      <h1>
+        Ideas transformed<br />
+        into <span>impact.</span>
+      </h1>
+
+      <p>
+        Explore a selection of our work across digital
+        experiences, web development, design and branding.
+        Every project starts with a bold idea.
+      </p>
+
+      <a href="#projects" class="explore-btn">
+        Explore Our Work <span>↓</span>
+      </a>
+    </section>
+
+    <div class="portfolio-section" id="projects">
+      <Projects />
+    </div>
+
+    <section class="work-cta">
+      <span class="eyebrow">HAVE AN IDEA?</span>
+
+      <h2>
+        Your next big idea<br />
+        starts <span>right here.</span>
+      </h2>
+
+      <p>
+        Have a project in mind? Let's collaborate and
+        create something meaningful together.
+      </p>
+
+      <a href="/contact" class="cta-button">
+        Start a Project <span>↗</span>
+      </a>
+    </section>
+
+  </main>
+</Layout>
+
+<style>
+  .work-page {
+    min-height: 100vh;
+    background: #090914;
+    color: white;
+  }
+
+  .work-hero {
+    max-width: 1200px;
+    margin: auto;
+    padding: 110px 30px 90px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    color: #a78bfa;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .work-hero h1 {
+    font-size: clamp(44px, 7vw, 78px);
+    line-height: 1.1;
+    letter-spacing: -3px;
+    margin: 25px 0;
+  }
+
+  .work-hero h1 span,
+  .work-cta h2 span {
+    background: linear-gradient(90deg, #a78bfa, #60c5ec);
+    background-clip: text;
+    color: transparent;
+  }
+
+  .work-hero > p {
+    max-width: 600px;
+    margin: auto;
+    color: #9998aa;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .explore-btn {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 15px 23px;
+    border-radius: 7px;
+    background: #7856e9;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+  }
+
+  .explore-btn:hover,
+  .cta-button:hover {
+    background: #9678f5;
+    transform: translateY(-3px);
+  }
+
+  .explore-btn span,
+  .cta-button span {
+    margin-left: 10px;
+  }
+
+  .portfolio-section {
+    max-width: 1260px;
+    margin: auto;
+  }
+
+  .work-cta {
+    text-align: center;
+    padding: 100px 25px;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(120,86,233,.13),
+      transparent 65%
+    );
+  }
+
+  .work-cta h2 {
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.2;
+    letter-spacing: -2px;
+    margin: 22px 0;
+  }
+
+  .work-cta > p {
+    max-width: 500px;
+    margin: 0 auto 30px;
+    color: #9998aa;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .cta-button {
+    display: inline-block;
+    padding: 15px 24px;
+    background: #7856e9;
+    border-radius: 7px;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+  }
+
+  @media(max-width: 750px) {
+    .work-hero {
+      padding: 75px 22px;
+    }
+  }
+</style>

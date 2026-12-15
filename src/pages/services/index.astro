@@ -1,0 +1,325 @@
+
+---
+import Layout from '../../layouts/Layout.astro';
+import { services } from '../../data/services.js';
+---
+
+<Layout title="Our Services | Nexora">
+  <main class="services-page">
+
+    <section class="services-hero">
+      <span class="eyebrow">WHAT WE DO</span>
+
+      <h1>
+        Solutions that move<br />
+        your business <span>forward.</span>
+      </h1>
+
+      <p>
+        We combine strategy, creativity and technology to
+        build digital experiences that help businesses grow,
+        innovate and stay ahead.
+      </p>
+
+      <a href="#all-services" class="explore-btn">
+        Explore Our Services <span>↓</span>
+      </a>
+    </section>
+
+    <section class="services-section" id="all-services">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">OUR EXPERTISE</span>
+          <h2>What we bring to the table.</h2>
+        </div>
+
+        <p>
+          From the first idea to the final product,
+          we help turn ambitious visions into reality.
+        </p>
+      </div>
+
+      <div class="service-grid">
+        {services.map((service, index) => (
+          <article class="service-card">
+            <div class="card-top">
+              <span class="service-number">
+                0{index + 1}
+              </span>
+              <span class="arrow">↗</span>
+            </div>
+
+            <h3>{service.title}</h3>
+
+            <p>{service.description}</p>
+
+            <div class="tags">
+              {(service.tags ?? []).map((tag) => (
+                <span>{tag}</span>
+              ))}
+            </div>
+
+            <a
+              href={`/services/${service.slug}`}
+              class="service-link"
+              aria-label={`Explore ${service.title}`}
+            >
+              Explore Service <span>↗</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="services-cta">
+      <span class="eyebrow">HAVE A PROJECT IN MIND?</span>
+      <h2>Let's build something<br /><span>remarkable together.</span></h2>
+      <p>
+        Tell us about your goals and let's discover
+        how we can help bring your ideas to life.
+      </p>
+      <a href="/contact" class="cta-button">
+        Start a Project <span>↗</span>
+      </a>
+    </section>
+
+  </main>
+</Layout>
+
+<style>
+  .services-page {
+    background: #090914;
+    color: white;
+    min-height: 100vh;
+  }
+
+  .services-hero {
+    max-width: 1200px;
+    margin: auto;
+    padding: 110px 30px 100px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    color: #a78bfa;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .services-hero h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.12;
+    letter-spacing: -3px;
+    margin: 25px 0;
+  }
+
+  .services-hero h1 span,
+  .services-cta h2 span {
+    background: linear-gradient(90deg, #a78bfa, #60c5ec);
+    background-clip: text;
+    color: transparent;
+  }
+
+  .services-hero > p {
+    max-width: 620px;
+    margin: auto;
+    color: #9998aa;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .explore-btn {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 14px 22px;
+    background: #7856e9;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 13px;
+    transition: .3s;
+  }
+
+  .explore-btn:hover,
+  .cta-button:hover {
+    background: #9678f5;
+    transform: translateY(-3px);
+  }
+
+  .explore-btn span {
+    margin-left: 10px;
+  }
+
+  .services-section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 30px 110px;
+  }
+
+  .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 45px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    letter-spacing: -1.5px;
+    margin: 15px 0 0;
+  }
+
+  .section-heading > p {
+    max-width: 350px;
+    color: #9998aa;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  .service-card {
+    position: relative;
+    padding: 32px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    background: #12121f;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 12px;
+    transition: .3s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(167,139,250,.5);
+    background: #171628;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .service-number {
+    color: #a78bfa;
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .arrow {
+    color: #a78bfa;
+    font-size: 22px;
+  }
+
+  .service-card h3 {
+    font-size: 25px;
+    margin: 30px 0 12px;
+  }
+
+  .service-card > p {
+    color: #9998aa;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  .tags span {
+    color: #c1b6ed;
+    background: rgba(167,139,250,.1);
+    border: 1px solid rgba(167,139,250,.15);
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+  }
+
+  .service-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 25px;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .service-link span {
+    color: #a78bfa;
+    font-size: 18px;
+  }
+
+  .services-cta {
+    text-align: center;
+    padding: 100px 25px;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(120,86,233,.13),
+      transparent 65%
+    );
+  }
+
+  .services-cta h2 {
+    font-size: clamp(35px, 5vw, 55px);
+    line-height: 1.2;
+    letter-spacing: -2px;
+    margin: 22px 0;
+  }
+
+  .services-cta > p {
+    color: #9998aa;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 500px;
+    margin: 0 auto 30px;
+  }
+
+  .cta-button {
+    display: inline-block;
+    padding: 15px 24px;
+    background: #7856e9;
+    border-radius: 7px;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+  }
+
+  .cta-button span {
+    margin-left: 10px;
+  }
+
+  @media(max-width: 750px) {
+    .services-hero {
+      padding: 75px 22px;
+    }
+
+    .section-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .service-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .service-card {
+      padding: 25px;
+    }
+  }
+</style>

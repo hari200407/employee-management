@@ -10,11 +10,11 @@ const links = [
 ---
 
 <header class="navbar">
-  <a href="/" class="logo">
+  <a href="/" class="logo" aria-label="Nexora home">
     NEXORA<span>.</span>
   </a>
 
-  <nav>
+  <nav class="desktop-nav" aria-label="Main navigation">
     {links.map((link) => (
       <a href={link.href}>{link.label}</a>
     ))}
@@ -23,48 +23,113 @@ const links = [
   <a href="/contact" class="contact-btn">
     Let's Talk <span>↗</span>
   </a>
+
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    aria-controls="mobile-navigation"
+  >
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden>
+    {links.map((link) => (
+      <a href={link.href}>{link.label}<span>↗</span></a>
+    ))}
+    <a href="/contact" class="mobile-contact">Let's Talk ↗</a>
+  </nav>
 </header>
+
+<script>
+  const navbars = document.querySelectorAll('.navbar');
+
+  navbars.forEach((navbar) => {
+    const toggle = navbar.querySelector('.menu-toggle');
+    const mobileNav = navbar.querySelector('.mobile-nav');
+
+    if (!toggle || !mobileNav) return;
+
+    const closeMenu = () => {
+      mobileNav.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation menu');
+      toggle.classList.remove('active');
+    };
+
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+
+      if (isOpen) {
+        closeMenu();
+      } else {
+        mobileNav.hidden = false;
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', 'Close navigation menu');
+        toggle.classList.add('active');
+      }
+    });
+
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMenu();
+    });
+  });
+</script>
 
 <style>
   .navbar {
     max-width: 1240px;
     margin: auto;
-    padding: 28px 30px;
+    padding: 25px 30px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: relative;
     border-bottom: 1px solid rgba(255,255,255,.08);
+    z-index: 20;
   }
 
   .logo {
     color: white;
     text-decoration: none;
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: -1px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
   }
 
-  .logo span { color: #a78bfa; }
+  .logo span {
+    color: #a78bfa;
+  }
 
-  nav {
+  .desktop-nav {
     display: flex;
-    gap: 35px;
+    gap: 34px;
+    align-items: center;
   }
 
-  nav a {
+  .desktop-nav a {
     color: #aaa9b7;
     text-decoration: none;
-    font-size: 14px;
-    transition: color .2s;
+    font-size: 13px;
+    transition: color .25s;
   }
 
-  nav a:hover { color: white; }
+  .desktop-nav a:hover {
+    color: white;
+  }
 
   .contact-btn {
     color: white;
     text-decoration: none;
     border: 1px solid rgba(255,255,255,.2);
-    padding: 12px 20px;
+    padding: 12px 21px;
     border-radius: 30px;
     font-size: 13px;
     transition: .3s;
@@ -73,12 +138,90 @@ const links = [
   .contact-btn:hover {
     background: #7856e9;
     border-color: #7856e9;
+    transform: translateY(-2px);
   }
 
-  .contact-btn span { margin-left: 8px; }
+  .contact-btn span {
+    margin-left: 8px;
+  }
 
-  @media(max-width: 700px) {
-    .navbar { padding: 22px 18px; }
-    nav { display: none; }
+  .menu-toggle {
+    display: none;
+    background: transparent;
+    border: 0;
+    padding: 10px;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    margin: 6px 0;
+    background: white;
+    transition: .3s;
+  }
+
+  .menu-toggle.active span:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+
+  .menu-toggle.active span:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+
+  .mobile-nav[hidden] {
+    display: none;
+  }
+
+  .mobile-nav {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: #11111e;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    box-shadow: 0 20px 40px rgba(0,0,0,.3);
+  }
+
+  .mobile-nav a {
+    color: #d1cedd;
+    padding: 15px 10px;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .mobile-nav a:hover {
+    color: #a78bfa;
+  }
+
+  .mobile-nav .mobile-contact {
+    margin-top: 10px;
+    background: #7856e9;
+    color: white;
+    justify-content: center;
+    border-radius: 7px;
+  }
+
+  @media(max-width: 800px) {
+    .navbar {
+      padding: 20px;
+    }
+
+    .desktop-nav,
+    .navbar > .contact-btn {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: block;
+    }
   }
 </style>

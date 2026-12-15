@@ -1,0 +1,425 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+
+const values = [
+  {
+    number: '01',
+    title: 'Innovation',
+    description: 'We explore new ideas and technologies to create smarter digital solutions.'
+  },
+  {
+    number: '02',
+    title: 'Collaboration',
+    description: 'We believe great outcomes come from listening, sharing ideas and working together.'
+  },
+  {
+    number: '03',
+    title: 'Excellence',
+    description: 'We focus on quality, thoughtful execution and meaningful results in every project.'
+  },
+  {
+    number: '04',
+    title: 'Integrity',
+    description: 'We value transparency, responsibility and building lasting relationships.'
+  }
+];
+---
+
+<Layout title="About Us | Nexora">
+  <main class="about-page">
+
+    <section class="about-hero">
+      <span class="eyebrow">WHO WE ARE</span>
+
+      <h1>
+        We believe in the power<br />
+        of <span>bold ideas.</span>
+      </h1>
+
+      <p>
+        Nexora is a digital innovation studio focused on
+        helping businesses transform ideas into meaningful
+        digital experiences through strategy, design and technology.
+      </p>
+
+      <a href="/contact" class="primary-btn">
+        Let's Work Together <span>↗</span>
+      </a>
+    </section>
+
+    <section class="story-section">
+      <div class="story-visual">
+        <div class="visual-glow"></div>
+        <div class="visual-content">
+          <span>IDEAS</span>
+          <span class="visual-symbol">✳</span>
+          <span>INNOVATION</span>
+          <span class="visual-symbol">✳</span>
+          <span>IMPACT</span>
+        </div>
+      </div>
+
+      <div class="story-content">
+        <span class="eyebrow">OUR STORY</span>
+        <h2>Turning possibilities into progress.</h2>
+
+        <p>
+          We believe technology should do more than solve
+          problems. It should create opportunities, improve
+          experiences and help businesses move forward.
+        </p>
+
+        <p>
+          Our approach brings together creative thinking,
+          digital strategy and modern technology to build
+          solutions that are useful, engaging and designed
+          with purpose.
+        </p>
+
+        <p>
+          Every project is an opportunity to explore what's
+          possible and create something meaningful.
+        </p>
+      </div>
+    </section>
+
+    <section class="mission-section">
+      <div class="mission-card">
+        <span class="eyebrow">OUR MISSION</span>
+        <h2>Make digital innovation accessible and impactful.</h2>
+        <p>
+          We aim to help businesses turn their ambitions into
+          practical digital solutions through creativity,
+          collaboration and technology.
+        </p>
+      </div>
+
+      <div class="mission-card vision-card">
+        <span class="eyebrow">OUR VISION</span>
+        <h2>Build a future shaped by meaningful digital experiences.</h2>
+        <p>
+          We envision a world where thoughtful design and
+          technology help organizations grow, adapt and
+          create lasting value.
+        </p>
+      </div>
+    </section>
+
+    <section class="values-section">
+      <div class="section-heading">
+        <span class="eyebrow">WHAT DRIVES US</span>
+        <h2>Our core values.</h2>
+        <p>
+          The principles that guide how we think,
+          collaborate and deliver our work.
+        </p>
+      </div>
+
+      <div class="values-grid">
+        {values.map((value) => (
+          <article class="value-card">
+            <span class="value-number">{value.number}</span>
+            <h3>{value.title}</h3>
+            <p>{value.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="about-cta">
+      <span class="eyebrow">LET'S BUILD THE FUTURE</span>
+
+      <h2>
+        Have an idea?<br />
+        <span>Let's make it happen.</span>
+      </h2>
+
+      <p>
+        We would love to hear about your next project
+        and explore what we can create together.
+      </p>
+
+      <a href="/contact" class="primary-btn">
+        Start a Conversation <span>↗</span>
+      </a>
+    </section>
+
+  </main>
+</Layout>
+
+<style>
+  .about-page {
+    background: #090914;
+    color: white;
+    min-height: 100vh;
+  }
+
+  .eyebrow {
+    color: #a78bfa;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .about-hero {
+    text-align: center;
+    max-width: 900px;
+    margin: auto;
+    padding: 115px 25px 110px;
+  }
+
+  .about-hero h1 {
+    font-size: clamp(45px, 7vw, 78px);
+    line-height: 1.12;
+    letter-spacing: -3px;
+    margin: 25px 0;
+  }
+
+  .about-hero h1 span,
+  .about-cta h2 span {
+    background: linear-gradient(90deg, #a78bfa, #60c5ec);
+    background-clip: text;
+    color: transparent;
+  }
+
+  .about-hero > p {
+    max-width: 620px;
+    margin: auto;
+    color: #9998aa;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .primary-btn {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 15px 23px;
+    background: #7856e9;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 13px;
+    transition: .3s;
+  }
+
+  .primary-btn:hover {
+    background: #9678f5;
+    transform: translateY(-3px);
+  }
+
+  .primary-btn span {
+    margin-left: 10px;
+  }
+
+  .story-section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 30px 110px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 75px;
+  }
+
+  .story-visual {
+    min-height: 400px;
+    border-radius: 16px;
+    background:
+      radial-gradient(circle at 50% 45%, rgba(120,86,233,.35), transparent 55%),
+      linear-gradient(135deg, #17142b, #10101c);
+    border: 1px solid rgba(167,139,250,.2);
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .visual-glow {
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: #7856e9;
+    filter: blur(100px);
+    opacity: .3;
+  }
+
+  .visual-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 5px;
+  }
+
+  .visual-symbol {
+    color: #a78bfa;
+    font-size: 27px;
+  }
+
+  .story-content h2 {
+    font-size: clamp(32px, 4vw, 45px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin: 20px 0;
+  }
+
+  .story-content p {
+    color: #9998aa;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+  }
+
+  .mission-section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+
+  .mission-card {
+    padding: 40px;
+    border-radius: 12px;
+    background: #12121f;
+    border: 1px solid rgba(255,255,255,.08);
+  }
+
+  .vision-card {
+    background: linear-gradient(135deg, #19152e, #12121f);
+  }
+
+  .mission-card h2 {
+    font-size: 29px;
+    line-height: 1.3;
+    margin: 22px 0;
+  }
+
+  .mission-card p {
+    color: #9998aa;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .values-section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 110px 30px;
+  }
+
+  .section-heading {
+    margin-bottom: 40px;
+  }
+
+  .section-heading h2 {
+    font-size: 42px;
+    letter-spacing: -1.5px;
+    margin: 15px 0;
+  }
+
+  .section-heading p {
+    color: #9998aa;
+    font-size: 14px;
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+
+  .value-card {
+    padding: 28px 22px;
+    background: #12121f;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 10px;
+    transition: .3s;
+  }
+
+  .value-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(167,139,250,.5);
+  }
+
+  .value-number {
+    color: #a78bfa;
+    font-size: 12px;
+  }
+
+  .value-card h3 {
+    font-size: 20px;
+    margin: 25px 0 12px;
+  }
+
+  .value-card p {
+    color: #9998aa;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .about-cta {
+    text-align: center;
+    padding: 100px 25px;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(120,86,233,.13),
+      transparent 65%
+    );
+  }
+
+  .about-cta h2 {
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.2;
+    letter-spacing: -2px;
+    margin: 22px 0;
+  }
+
+  .about-cta > p {
+    max-width: 500px;
+    margin: 0 auto;
+    color: #9998aa;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  @media(max-width: 850px) {
+    .story-section {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .values-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media(max-width: 600px) {
+    .about-hero {
+      padding: 75px 22px;
+    }
+
+    .mission-section {
+      grid-template-columns: 1fr;
+      padding: 20px;
+    }
+
+    .mission-card {
+      padding: 28px;
+    }
+
+    .values-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .story-visual {
+      min-height: 300px;
+    }
+  }
+</style>
