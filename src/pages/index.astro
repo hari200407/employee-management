@@ -1,17 +1,19 @@
-
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import Services from '../components/Services.astro';
 import Projects from '../components/Projects.astro';
+import Testimonials from '../components/Testimonials.astro';
+import { getProjects } from '../lib/sanity.js';
+
+const projects = await getProjects();
 ---
 
-<Layout>
-  <main class="site">
-    <Hero />
-    <Services />
-    <Projects />
-  </main>
+<Layout title="Nexora | Digital Innovation Studio">
+  <Hero />
+  <Services />
+  <Projects projects={projects} />
+  <Testimonials />
 </Layout>
 
 <style>

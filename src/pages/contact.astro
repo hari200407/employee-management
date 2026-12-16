@@ -69,6 +69,7 @@ const services = [
               placeholder="Enter your full name"
               required
               minlength="2"
+              maxlength="100"
               autocomplete="name"
             />
           </label>
@@ -80,6 +81,7 @@ const services = [
               type="email"
               placeholder="Enter your email address"
               required
+              maxlength="254"
               autocomplete="email"
             />
           </label>
@@ -91,6 +93,7 @@ const services = [
             name="company"
             type="text"
             placeholder="Enter your company name (optional)"
+            maxlength="150"
             autocomplete="organization"
           />
         </label>
@@ -113,6 +116,7 @@ const services = [
             placeholder="Describe your idea, goals or requirements..."
             required
             minlength="10"
+            maxlength="5000"
           ></textarea>
         </label>
 
@@ -134,23 +138,62 @@ const services = [
 
 <script>
   const form = document.querySelector<HTMLFormElement>('#contact-form');
+  const button = document.querySelector<HTMLButtonElement>('#submit-btn');
+  const status = document.querySelector<HTMLParagraphElement>('#form-status');
 
-  if (form) {
-    const button =
-      form.querySelector<HTMLButtonElement>('#submit-btn');
-
-    const status =
-      form.querySelector<HTMLParagraphElement>('#form-status');
-
-    form.addEventListener('submit', (event) => {
+  if (form && button && status) {
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
 
       if (!form.reportValidity()) return;
 
-      if (status) {
+      button.disabled = true;
+      button.textContent = 'Sending...';
+
+      status.textContent = '';
+      status.className = 'form-status';
+
+      const formData = new FormData(form);
+
+      const payload = {
+        name: String(formData.get('name') || '').trim(),
+        email: String(formData.get('email') || '').trim(),
+        company: String(formData.get('company') || '').trim(),
+        service: String(formData.get('service') || '').trim(),
+        message: String(formData.get('message') || '').trim()
+      };
+
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || 'Something went wrong.');
+        }
+
+        status.textContent = result.message;
+        status.className = 'form-status success';
+
+        form.reset();
+
+      } catch (error) {
         status.textContent =
-          'Message delivery is not configured yet. Please check back soon.';
-        status.className = 'form-status info';
+          error instanceof Error
+            ? error.message
+            : 'Unable to send your message. Please try again.';
+
+        status.className = 'form-status error';
+
+      } finally {
+        button.disabled = false;
+        button.innerHTML = 'Send Message <span>↗</span>';
       }
     });
   }
@@ -302,17 +345,27 @@ const services = [
     transition: .3s;
   }
 
-  .contact-form button:hover {
+  .contact-form button:hover:not(:disabled) {
     background: #9678f5;
+  }
+
+  .contact-form button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
   }
 
   .form-status {
     font-size: 12px;
     line-height: 1.6;
+    margin-top: 15px;
   }
 
-  .form-status.info {
-    color: #f0c674;
+  .form-status.success {
+    color: #6ee7a0;
+  }
+
+  .form-status.error {
+    color: #ff8585;
   }
 
   @media(max-width: 750px) {

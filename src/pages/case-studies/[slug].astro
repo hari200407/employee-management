@@ -1,37 +1,66 @@
 
 ---
 import Layout from '../../layouts/Layout.astro';
-import { projects } from '../../data/projects.js';
+import { sanityClient } from 'sanity:client';
 
-export function getStaticPaths() {
+// Fetch all published projects from Sanity at build time.
+export async function getStaticPaths() {
+  const projects = await sanityClient.fetch(`
+    *[_type == "project" && defined(slug.current)] | order(number asc) {
+      _id,
+      title,
+      "slug": slug.current,
+      category,
+      description,
+      "image": image.asset->url,
+      number,
+      tags,
+      challenge,
+      solution,
+      results
+    }
+  `);
+
   return projects.map((project) => ({
     params: { slug: project.slug },
-    props: { project }
+    props: {
+      project,
+      allProjects: projects.map((item) => ({
+        title: item.title,
+        slug: item.slug,
+        category: item.category
+      }))
+    }
   }));
 }
 
-const { project } = Astro.props;
+const { project, allProjects } = Astro.props;
 
-const currentIndex = projects.findIndex(
+const currentIndex = allProjects.findIndex(
   (item) => item.slug === project.slug
 );
 
-const nextProject = projects[
-  (currentIndex + 1) % projects.length
-];
+const nextProject =
+  allProjects.length > 1
+    ? allProjects[(currentIndex + 1) % allProjects.length]
+    : null;
 ---
 
 <Layout title={`${project.title} | Nexora`}>
   <main class="case-page">
 
+    <!-- CASE STUDY HERO -->
     <section class="case-hero">
-      <a href="/projects" class="back-link">
-        ← Back to Our Work
-      </a>
 
-      <span class="eyebrow">
-        CASE STUDY / {project.number}
-      </span>
+      <div class="case-hero-top">
+        <a href="/projects" class="back-link">
+          ← Back to Our Work
+        </a>
+
+        <span class="eyebrow">
+          CASE STUDY / {project.number || 'PROJECT'}
+        </span>
+      </div>
 
       <h1>{project.title}</h1>
 
@@ -41,14 +70,20 @@ const nextProject = projects[
         <span>{project.category}</span>
         <span>Selected Work</span>
       </div>
+
     </section>
 
-    <section class="featured-image">
-      <img src={project.image} alt={project.title} />
-    </section>
+    <!-- FEATURED PROJECT IMAGE -->
+    {project.image && (
+      <section class="featured-image">
+        <img src={project.image} alt={project.title} />
+      </section>
+    )}
 
+    <!-- PROJECT CONTENT -->
     <section class="case-content">
 
+      <!-- OVERVIEW -->
       <div class="overview">
         <span class="eyebrow">PROJECT OVERVIEW</span>
 
@@ -57,12 +92,13 @@ const nextProject = projects[
         <p>{project.description}</p>
 
         <div class="tags">
-          {project.tags.map((tag) => (
+          {(project.tags || []).map((tag) => (
             <span>{tag}</span>
           ))}
         </div>
       </div>
 
+      <!-- CHALLENGE AND SOLUTION -->
       <div class="case-details">
 
         <article>
@@ -70,7 +106,9 @@ const nextProject = projects[
 
           <h2>Understanding the problem.</h2>
 
-          <p>{project.challenge}</p>
+          <p>
+            {project.challenge || 'Project challenge details coming soon.'}
+          </p>
         </article>
 
         <article>
@@ -78,20 +116,23 @@ const nextProject = projects[
 
           <h2>Turning ideas into reality.</h2>
 
-          <p>{project.solution}</p>
+          <p>
+            {project.solution || 'Solution details coming soon.'}
+          </p>
         </article>
 
       </div>
 
+      <!-- PROJECT RESULTS -->
       <section class="results">
         <span class="eyebrow">PROJECT HIGHLIGHTS</span>
 
         <h2>What we focused on.</h2>
 
         <div class="result-list">
-          {project.results.map((result, index) => (
+          {(project.results || []).map((result, index) => (
             <div class="result-item">
-              <span>0{index + 1}</span>
+              <span>{String(index + 1).padStart(2, '0')}</span>
 
               <p>{result}</p>
 
@@ -103,26 +144,30 @@ const nextProject = projects[
 
     </section>
 
-    <section class="next-project">
-      <span class="eyebrow">EXPLORE MORE WORK</span>
+    <!-- NEXT PROJECT -->
+    {nextProject && (
+      <section class="next-project">
+        <span class="eyebrow">EXPLORE MORE WORK</span>
 
-      <h2>Next project</h2>
+        <h2>Next project</h2>
 
-      <a href={`/case-studies/${nextProject.slug}`} class="next-card">
-        <div>
-          <span>{nextProject.category}</span>
+        <a href={`/case-studies/${nextProject.slug}`} class="next-card">
+          <div>
+            <span>{nextProject.category}</span>
 
-          <h3>{nextProject.title}</h3>
-        </div>
+            <h3>{nextProject.title}</h3>
+          </div>
 
-        <span class="next-arrow">↗</span>
-      </a>
+          <span class="next-arrow">↗</span>
+        </a>
 
-      <a href="/projects" class="all-work">
-        View all projects →
-      </a>
-    </section>
+        <a href="/projects" class="all-work">
+          View all projects →
+        </a>
+      </section>
+    )}
 
+    <!-- CALL TO ACTION -->
     <section class="case-cta">
       <span class="eyebrow">HAVE A PROJECT IN MIND?</span>
 
@@ -147,15 +192,24 @@ const nextProject = projects[
     min-height: 100vh;
   }
 
+  /* HERO SECTION */
+
   .case-hero {
     max-width: 1100px;
     margin: auto;
     padding: 65px 30px 70px;
   }
 
+  .case-hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 80px;
+  }
+
   .back-link {
     display: inline-block;
-    margin-bottom: 65px;
     color: #9998aa;
     font-size: 13px;
     text-decoration: none;
@@ -196,6 +250,8 @@ const nextProject = projects[
     font-size: 12px;
   }
 
+  /* FEATURED IMAGE */
+
   .featured-image {
     max-width: 1200px;
     height: 480px;
@@ -209,6 +265,8 @@ const nextProject = projects[
     object-fit: cover;
     border-radius: 14px;
   }
+
+  /* PROJECT CONTENT */
 
   .case-content {
     max-width: 1100px;
@@ -235,6 +293,8 @@ const nextProject = projects[
     line-height: 1.9;
   }
 
+  /* PROJECT TAGS */
+
   .tags {
     display: flex;
     flex-wrap: wrap;
@@ -250,6 +310,8 @@ const nextProject = projects[
     font-size: 11px;
   }
 
+  /* CHALLENGE AND SOLUTION */
+
   .case-details {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -261,6 +323,8 @@ const nextProject = projects[
     font-size: 26px;
     margin: 20px 0;
   }
+
+  /* PROJECT RESULTS */
 
   .results {
     max-width: 850px;
@@ -292,6 +356,8 @@ const nextProject = projects[
   .result-arrow {
     color: #a78bfa;
   }
+
+  /* NEXT PROJECT */
 
   .next-project {
     max-width: 1100px;
@@ -350,6 +416,8 @@ const nextProject = projects[
     color: #a78bfa;
   }
 
+  /* CALL TO ACTION */
+
   .case-cta {
     text-align: center;
     padding: 100px 25px;
@@ -395,7 +463,15 @@ const nextProject = projects[
     transform: translateY(-3px);
   }
 
+  /* RESPONSIVE DESIGN */
+
   @media(max-width: 750px) {
+    .case-hero-top {
+      align-items: flex-start;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
     .featured-image {
       height: 280px;
     }
@@ -415,6 +491,20 @@ const nextProject = projects[
 
     .next-project {
       padding: 60px 22px;
+    }
+  }
+
+  @media(max-width: 420px) {
+    .case-hero-top {
+      gap: 16px;
+    }
+
+    .case-hero h1 {
+      letter-spacing: -1.5px;
+    }
+
+    .result-item {
+      gap: 12px;
     }
   }
 </style>

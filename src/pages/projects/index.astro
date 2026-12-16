@@ -2,11 +2,13 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Projects from '../../components/Projects.astro';
+import { getProjects } from '../../lib/sanity.js';
+
+const projects = await getProjects();
 ---
 
 <Layout title="Our Work | Nexora">
   <main class="work-page">
-
     <section class="work-hero">
       <span class="eyebrow">OUR PORTFOLIO</span>
 
@@ -16,7 +18,7 @@ import Projects from '../../components/Projects.astro';
       </h1>
 
       <p>
-        Explore a selection of our work across digital
+        Explore a selection of projects across digital
         experiences, web development, design and branding.
         Every project starts with a bold idea.
       </p>
@@ -27,7 +29,7 @@ import Projects from '../../components/Projects.astro';
     </section>
 
     <div class="portfolio-section" id="projects">
-      <Projects />
+      <Projects projects={projects} />
     </div>
 
     <section class="work-cta">
@@ -47,7 +49,6 @@ import Projects from '../../components/Projects.astro';
         Start a Project <span>↗</span>
       </a>
     </section>
-
   </main>
 </Layout>
 

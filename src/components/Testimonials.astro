@@ -1,0 +1,236 @@
+
+---
+import { getTestimonials } from '../lib/sanity.js';
+
+const testimonials = await getTestimonials();
+
+function getInitials(name = '') {
+  return name
+    .split(' ')
+    .map((part) => part[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+}
+---
+
+<section class="testimonials-section">
+  <div class="section-container">
+
+    <div class="section-heading">
+      <span class="eyebrow">CLIENT STORIES</span>
+
+      <h2>
+        Don't just take<br />
+        <span>our word for it.</span>
+      </h2>
+
+      <p>
+        Discover what our clients have to say about
+        working with Nexora.
+      </p>
+    </div>
+
+    {testimonials.length > 0 ? (
+      <div class="testimonial-grid">
+        {testimonials.map((testimonial) => (
+          <article class="testimonial-card">
+
+            <div class="stars" aria-label={`${testimonial.rating || 5} out of 5 stars`}>
+              {Array.from({ length: 5 }).map((_, index) => (
+                <span class:list={{ muted: index >= (testimonial.rating || 5) }}>
+                  ★
+                </span>
+              ))}
+            </div>
+
+            <p class="quote">
+              "{testimonial.quote}"
+            </p>
+
+            <div class="client-info">
+
+              {testimonial.avatar ? (
+                <img
+                  class="client-avatar"
+                  src={testimonial.avatar}
+                  alt={testimonial.clientName}
+                  loading="lazy"
+                />
+              ) : (
+                <div class="client-avatar avatar-placeholder">
+                  {getInitials(testimonial.clientName)}
+                </div>
+              )}
+
+              <div>
+                <h3>{testimonial.clientName}</h3>
+                <p>
+                  {testimonial.role}
+                  {testimonial.role && testimonial.company ? ' · ' : ''}
+                  {testimonial.company}
+                </p>
+              </div>
+
+            </div>
+
+          </article>
+        ))}
+      </div>
+    ) : (
+      <p class="empty-state">
+        Client stories will be available soon.
+      </p>
+    )}
+
+  </div>
+</section>
+
+<style>
+  .testimonials-section {
+    background: #090914;
+    color: white;
+    padding: 100px 25px;
+  }
+
+  .section-container {
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+  }
+
+  .eyebrow {
+    color: #a78bfa;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+    margin: 20px 0;
+  }
+
+  .section-heading h2 span {
+    background: linear-gradient(90deg, #a78bfa, #60c5ec);
+    background-clip: text;
+    color: transparent;
+  }
+
+  .section-heading > p {
+    color: #9998aa;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .testimonial-card {
+    background: #12121f;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 14px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    min-height: 270px;
+    transition: .3s ease;
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(167,139,250,.45);
+    box-shadow: 0 15px 40px rgba(0,0,0,.2);
+  }
+
+  .stars {
+    display: flex;
+    gap: 4px;
+    color: #f5c76b;
+    font-size: 17px;
+  }
+
+  .stars .muted {
+    color: #514d60;
+  }
+
+  .quote {
+    color: #c1bfd0;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 25px 0 30px;
+    flex: 1;
+  }
+
+  .client-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding-top: 20px;
+  }
+
+  .client-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .avatar-placeholder {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #7856e9, #299dc9);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .client-info h3 {
+    font-size: 14px;
+    margin: 0 0 5px;
+    color: white;
+  }
+
+  .client-info p {
+    font-size: 11px;
+    color: #9998aa;
+    margin: 0;
+  }
+
+  .empty-state {
+    color: #9998aa;
+    text-align: center;
+    padding: 40px;
+  }
+
+  @media (max-width: 900px) {
+    .testimonial-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .testimonials-section {
+      padding: 75px 20px;
+    }
+
+    .testimonial-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .testimonial-card {
+      padding: 25px;
+    }
+  }
+</style>

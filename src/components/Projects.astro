@@ -1,6 +1,6 @@
 
 ---
-import { projects } from '../data/projects.js';
+const projectList = Astro.props.projects ?? [];
 
 const categories = [
   'All Projects',
@@ -40,10 +40,16 @@ const categories = [
   </div>
 
   <div class="project-grid">
-    {projects.map((project) => (
+    {projectList.map((project) => (
       <article class="project-card" data-category={project.category}>
         <a href={`/case-studies/${project.slug}`} class="project-image">
-          <img src={project.image} alt={project.title} loading="lazy" />
+          {project.image && (
+            <img
+              src={project.image}
+              alt={project.title}
+              loading="lazy"
+            />
+          )}
           <span class="image-number">{project.number}</span>
           <span class="image-arrow">↗</span>
         </a>
@@ -60,12 +66,18 @@ const categories = [
           <p>{project.description}</p>
 
           <div class="project-tags">
-            {project.tags.map((tag) => <span>{tag}</span>)}
+            {(project.tags ?? []).map((tag) => <span>{tag}</span>)}
           </div>
         </div>
       </article>
     ))}
   </div>
+
+  {projectList.length === 0 && (
+    <p class="empty-message">
+      No projects have been published yet. Please check back soon.
+    </p>
+  )}
 </section>
 
 <script>
@@ -272,6 +284,12 @@ const categories = [
     padding: 7px 11px;
     border-radius: 20px;
     font-size: 10px;
+  }
+
+  .empty-message {
+    text-align: center;
+    color: #9998aa;
+    padding: 40px 20px;
   }
 
   @media(max-width: 700px) {

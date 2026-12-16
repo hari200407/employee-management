@@ -1,13 +1,32 @@
 
 ---
 import Layout from '../../layouts/Layout.astro';
-import { services } from '../../data/services.js';
+import { sanityClient } from 'sanity:client';
 
-// Generate one static page for every service.
-export function getStaticPaths() {
+import {
+  Lightbulb,
+  Code,
+  Palette,
+  Workflow
+} from '@lucide/astro';
+
+export async function getStaticPaths() {
+  const services = await sanityClient.fetch(`
+    *[_type == "service" && defined(slug.current)] | order(order asc) {
+      _id,
+      title,
+      "slug": slug.current,
+      icon,
+      shortDescription,
+      description,
+      features,
+      order
+    }
+  `);
+
   return services.map((service) => ({
     params: { slug: service.slug },
-    props: { service },
+    props: { service }
   }));
 }
 
@@ -15,156 +34,114 @@ const { service } = Astro.props;
 ---
 
 <Layout title={`${service.title} | Nexora`}>
-  <main class="service-detail">
+  <main class="service-page">
 
-    <section class="detail-hero">
+    <!-- SERVICE HERO -->
+    <section class="service-hero">
+
       <a href="/services" class="back-link">
-        ← Back to All Services
+        ← Back to Services
       </a>
 
-      <div class="service-icon">{service.icon}</div>
-
       <span class="eyebrow">
-        OUR SERVICES / {service.number}
+        WHAT WE DO / {String(service.order).padStart(2, '0')}
       </span>
 
-      <h1>
-        {service.title.split(' ').slice(0, -1).join(' ')}
-        <span>{service.title.split(' ').slice(-1).join(' ')}</span>
-      </h1>
-
-      <p class="intro">{service.intro}</p>
-
-      <div class="hero-actions">
-        <a href="/contact" class="primary-btn">
-          Discuss Your Project <span>↗</span>
-        </a>
-
-        <a href="#service-details" class="secondary-btn">
-          Explore Details ↓
-        </a>
+      <div class="service-icon">
+        {service.icon === 'lightbulb' && <Lightbulb size={32} stroke-width={1.6} />}
+        {service.icon === 'code' && <Code size={32} stroke-width={1.6} />}
+        {service.icon === 'palette' && <Palette size={32} stroke-width={1.6} />}
+        {service.icon === 'workflow' && <Workflow size={32} stroke-width={1.6} />}
       </div>
+
+      <h1>{service.title}</h1>
+
+      <p>{service.shortDescription}</p>
+
     </section>
 
-    <section class="details-section" id="service-details">
-      <div class="details-content">
-        <span class="eyebrow">OVERVIEW</span>
-        <h2>Turning your challenges into opportunities.</h2>
+    <!-- SERVICE DETAILS -->
+    <section class="service-content">
 
-        <p>{service.details}</p>
+      <div class="service-intro">
+        <span class="eyebrow">OUR APPROACH</span>
 
-        <div class="tags">
-          {service.tags.map((tag) => (
-            <span>{tag}</span>
-          ))}
-        </div>
+        <h2>Turning possibilities into meaningful results.</h2>
+
+        <p>
+          {service.description || service.shortDescription}
+        </p>
       </div>
 
-      <div class="offerings-card">
-        <span class="eyebrow">WHAT WE OFFER</span>
-        <h2>Our capabilities.</h2>
+      <!-- KEY FEATURES -->
+      <div class="features-section">
 
-        <div class="offerings-list">
-          {service.offerings.map((offering, index) => (
-            <div class="offering">
-              <span>0{index + 1}</span>
-              <p>{offering}</p>
-              <span class="offering-arrow">↗</span>
+        <span class="eyebrow">WHAT WE OFFER</span>
+
+        <h2>Key capabilities</h2>
+
+        <div class="features-grid">
+          {(service.features || []).map((feature, index) => (
+            <div class="feature-card">
+              <span>{String(index + 1).padStart(2, '0')}</span>
+
+              <h3>{feature}</h3>
+
+              <span class="feature-arrow">↗</span>
             </div>
           ))}
         </div>
+
       </div>
+
     </section>
 
-    <section class="process-section">
-      <span class="eyebrow">OUR APPROACH</span>
-      <h2>From idea to impact.</h2>
+    <!-- CALL TO ACTION -->
+    <section class="service-cta">
 
-      <div class="process-grid">
-        <article>
-          <span>01</span>
-          <h3>Discover</h3>
-          <p>Understand your goals, challenges and opportunities.</p>
-        </article>
-
-        <article>
-          <span>02</span>
-          <h3>Strategize</h3>
-          <p>Define the right approach and plan the solution.</p>
-        </article>
-
-        <article>
-          <span>03</span>
-          <h3>Execute</h3>
-          <p>Bring the solution to life with thoughtful execution.</p>
-        </article>
-
-        <article>
-          <span>04</span>
-          <h3>Optimize</h3>
-          <p>Continuously improve and create lasting value.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="detail-cta">
       <span class="eyebrow">LET'S WORK TOGETHER</span>
 
-      <h2>
-        Ready to explore<br />
-        what's <span>possible?</span>
-      </h2>
+      <h2>Ready to bring your ideas to life?</h2>
 
       <p>
-        Let's discuss how our {service.title.toLowerCase()}
-        expertise can help your business move forward.
+        Let's discuss how we can help your business move forward.
       </p>
 
       <a href="/contact" class="primary-btn">
-        Start a Project <span>↗</span>
+        Start a Project ↗
       </a>
 
-      <a href="/services" class="back-services">
-        Explore Other Services →
-      </a>
     </section>
 
   </main>
 </Layout>
 
 <style>
-  .service-detail {
-    min-height: 100vh;
+  .service-page {
     background: #090914;
     color: white;
+    min-height: 100vh;
   }
 
-  .detail-hero {
+  /* HERO */
+
+  .service-hero {
     max-width: 1100px;
     margin: auto;
-    padding: 65px 30px 110px;
-    text-align: center;
+    padding: 65px 30px 100px;
   }
 
   .back-link {
-    display: block;
-    width: fit-content;
-    color: #9998aa;
-    text-decoration: none;
-    font-size: 12px;
+    display: inline-block;
     margin-bottom: 65px;
-    transition: .3s;
+    color: #9998aa;
+    font-size: 13px;
+    text-decoration: none;
+    transition: color .3s;
   }
 
-  .back-link:hover,
-  .back-services:hover {
+  .back-link:hover {
     color: #a78bfa;
-  }
-
-  .service-icon {
-    font-size: 42px;
-    color: #a78bfa;
-    margin-bottom: 20px;
   }
 
   .eyebrow {
@@ -174,40 +151,126 @@ const { service } = Astro.props;
     letter-spacing: 2px;
   }
 
-  .detail-hero h1 {
-    font-size: clamp(45px, 7vw, 76px);
-    letter-spacing: -3px;
-    line-height: 1.15;
+  .service-icon {
+    display: grid;
+    place-items: center;
+    width: 70px;
+    height: 70px;
+    margin-top: 35px;
+    background: rgba(120,86,233,.15);
+    border: 1px solid rgba(167,139,250,.2);
+    border-radius: 15px;
+    color: #a78bfa;
+  }
+
+  .service-hero h1 {
+    font-size: clamp(42px, 6vw, 70px);
+    letter-spacing: -2.5px;
     margin: 25px 0;
   }
 
-  .detail-hero h1 span,
-  .detail-cta h2 span {
-    background: linear-gradient(90deg, #a78bfa, #60c5ec);
-    background-clip: text;
-    color: transparent;
-  }
-
-  .intro {
+  .service-hero > p {
     max-width: 650px;
-    margin: auto;
     color: #9998aa;
     font-size: 16px;
     line-height: 1.9;
   }
 
-  .hero-actions {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 25px;
+  /* CONTENT */
+
+  .service-content {
+    max-width: 1100px;
+    margin: auto;
+    padding: 80px 30px 110px;
+    border-top: 1px solid rgba(255,255,255,.08);
+  }
+
+  .service-intro {
+    max-width: 750px;
+    margin-bottom: 100px;
+  }
+
+  .service-intro h2,
+  .features-section h2 {
+    font-size: clamp(30px, 4vw, 44px);
+    letter-spacing: -1.5px;
+    margin: 20px 0;
+  }
+
+  .service-intro p {
+    color: #9998aa;
+    font-size: 14px;
+    line-height: 2;
+  }
+
+  /* FEATURES */
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
     margin-top: 35px;
-    flex-wrap: wrap;
+  }
+
+  .feature-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 25px;
+    background: #12121f;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 10px;
+    transition: .3s;
+  }
+
+  .feature-card:hover {
+    border-color: #7856e9;
+    transform: translateY(-3px);
+  }
+
+  .feature-card > span:first-child {
+    color: #a78bfa;
+    font-size: 12px;
+  }
+
+  .feature-card h3 {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .feature-arrow {
+    color: #a78bfa;
+  }
+
+  /* CTA */
+
+  .service-cta {
+    text-align: center;
+    padding: 100px 25px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    background: radial-gradient(
+      ellipse at center,
+      rgba(120,86,233,.13),
+      transparent 65%
+    );
+  }
+
+  .service-cta h2 {
+    font-size: clamp(32px, 5vw, 52px);
+    letter-spacing: -2px;
+    margin: 22px 0;
+  }
+
+  .service-cta p {
+    color: #9998aa;
+    font-size: 14px;
+    margin-bottom: 28px;
   }
 
   .primary-btn {
     display: inline-block;
-    padding: 15px 23px;
+    padding: 15px 24px;
     background: #7856e9;
     color: white;
     text-decoration: none;
@@ -221,192 +284,19 @@ const { service } = Astro.props;
     transform: translateY(-3px);
   }
 
-  .primary-btn span {
-    margin-left: 10px;
-  }
+  /* RESPONSIVE */
 
-  .secondary-btn {
-    color: white;
-    text-decoration: none;
-    font-size: 13px;
-  }
+  @media(max-width: 700px) {
+    .service-hero {
+      padding: 55px 22px 75px;
+    }
 
-  .details-section {
-    max-width: 1200px;
-    margin: auto;
-    padding: 75px 30px 110px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 65px;
-    align-items: start;
-  }
+    .service-content {
+      padding: 65px 22px;
+    }
 
-  .details-content h2 {
-    font-size: clamp(30px, 4vw, 42px);
-    line-height: 1.2;
-    letter-spacing: -1px;
-    margin: 20px 0;
-  }
-
-  .details-content > p {
-    color: #9998aa;
-    font-size: 14px;
-    line-height: 1.9;
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 30px;
-  }
-
-  .tags span {
-    padding: 9px 14px;
-    border-radius: 25px;
-    background: rgba(167,139,250,.1);
-    border: 1px solid rgba(167,139,250,.2);
-    color: #c1b6ed;
-    font-size: 11px;
-  }
-
-  .offerings-card {
-    padding: 35px;
-    background: #12121f;
-    border: 1px solid rgba(255,255,255,.08);
-    border-radius: 12px;
-  }
-
-  .offerings-card h2 {
-    font-size: 27px;
-    margin: 15px 0 25px;
-  }
-
-  .offering {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 19px 0;
-    border-bottom: 1px solid rgba(255,255,255,.08);
-  }
-
-  .offering:last-child {
-    border-bottom: none;
-  }
-
-  .offering > span:first-child {
-    color: #a78bfa;
-    font-size: 11px;
-  }
-
-  .offering p {
-    flex: 1;
-    color: #d5d1e1;
-    font-size: 13px;
-    margin: 0;
-  }
-
-  .offering-arrow {
-    color: #a78bfa;
-  }
-
-  .process-section {
-    max-width: 1200px;
-    margin: auto;
-    padding: 70px 30px 110px;
-  }
-
-  .process-section > h2 {
-    font-size: 40px;
-    letter-spacing: -1.5px;
-    margin: 18px 0 40px;
-  }
-
-  .process-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-  }
-
-  .process-grid article {
-    padding: 25px;
-    background: #12121f;
-    border: 1px solid rgba(255,255,255,.07);
-    border-radius: 10px;
-  }
-
-  .process-grid article > span {
-    color: #a78bfa;
-    font-size: 12px;
-  }
-
-  .process-grid h3 {
-    font-size: 19px;
-    margin: 22px 0 10px;
-  }
-
-  .process-grid p {
-    color: #9998aa;
-    font-size: 12px;
-    line-height: 1.8;
-  }
-
-  .detail-cta {
-    text-align: center;
-    padding: 100px 25px;
-    background: radial-gradient(
-      ellipse at center,
-      rgba(120,86,233,.13),
-      transparent 65%
-    );
-  }
-
-  .detail-cta h2 {
-    font-size: clamp(36px, 5vw, 56px);
-    line-height: 1.2;
-    letter-spacing: -2px;
-    margin: 22px 0;
-  }
-
-  .detail-cta > p {
-    max-width: 520px;
-    margin: 0 auto 30px;
-    color: #9998aa;
-    font-size: 14px;
-    line-height: 1.8;
-  }
-
-  .back-services {
-    display: block;
-    width: fit-content;
-    margin: 25px auto 0;
-    color: #aaa7ba;
-    font-size: 12px;
-    text-decoration: none;
-  }
-
-  @media(max-width: 850px) {
-    .details-section {
+    .features-grid {
       grid-template-columns: 1fr;
-      gap: 35px;
-    }
-
-    .process-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media(max-width: 550px) {
-    .detail-hero {
-      padding: 45px 22px 75px;
-    }
-
-    .process-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .offerings-card {
-      padding: 24px;
     }
   }
 </style>
