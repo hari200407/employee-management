@@ -1,5 +1,5 @@
 {
-  "name": "employee-management",
+  "name": "nexora-digital-studio",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -14,7 +14,9 @@
   "dependencies": {
     "@astrojs/node": "^11.2.1",
     "@astrojs/react": "^7.1.10",
+    "@astrojs/vercel": "^12.0.2",
     "@lucide/astro": "^1.92.0",
+    "@portabletext/astro": "^0.2.0",
     "@sanity/astro": "^4.1.2",
     "@sanity/client": "^8.18.0",
     "@types/react": "^19.3.4",

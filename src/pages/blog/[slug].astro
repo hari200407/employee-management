@@ -3,6 +3,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { sanityClient } from 'sanity:client';
 import { PortableText } from '@portabletext/astro';
+export const prerender = true;
 
 export async function getStaticPaths() {
   const posts = await sanityClient.fetch(`

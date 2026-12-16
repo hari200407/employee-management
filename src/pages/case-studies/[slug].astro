@@ -2,6 +2,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { sanityClient } from 'sanity:client';
+export const prerender = true;
 
 // Fetch all published projects from Sanity at build time.
 export async function getStaticPaths() {
