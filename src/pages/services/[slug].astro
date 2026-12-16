@@ -2,6 +2,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { sanityClient } from 'sanity:client';
+
 export const prerender = true;
 
 import {
@@ -40,13 +41,15 @@ const { service } = Astro.props;
     <!-- SERVICE HERO -->
     <section class="service-hero">
 
-      <a href="/services" class="back-link">
-        ← Back to Services
-      </a>
+      <div class="hero-topline">
+        <a href="/services" class="back-link">
+          ← Back to Services
+        </a>
 
-      <span class="eyebrow">
-        WHAT WE DO / {String(service.order).padStart(2, '0')}
-      </span>
+        <span class="eyebrow">
+          WHAT WE DO / {String(service.order).padStart(2, '0')}
+        </span>
+      </div>
 
       <div class="service-icon">
         {service.icon === 'lightbulb' && <Lightbulb size={32} stroke-width={1.6} />}
@@ -132,12 +135,23 @@ const { service } = Astro.props;
     padding: 65px 30px 100px;
   }
 
+  /* TOP ROW - BACK LINK AND LABEL */
+
+  .hero-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 65px;
+  }
+
   .back-link {
     display: inline-block;
-    margin-bottom: 65px;
     color: #9998aa;
     font-size: 13px;
     text-decoration: none;
+    white-space: nowrap;
     transition: color .3s;
   }
 
@@ -150,6 +164,11 @@ const { service } = Astro.props;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 2px;
+  }
+
+  .hero-topline .eyebrow {
+    text-align: right;
+    white-space: nowrap;
   }
 
   .service-icon {
@@ -292,6 +311,20 @@ const { service } = Astro.props;
       padding: 55px 22px 75px;
     }
 
+    .hero-topline {
+      gap: 12px;
+      margin-bottom: 50px;
+    }
+
+    .back-link {
+      font-size: 12px;
+    }
+
+    .hero-topline .eyebrow {
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
     .service-content {
       padding: 65px 22px;
     }
@@ -300,4 +333,16 @@ const { service } = Astro.props;
       grid-template-columns: 1fr;
     }
   }
+
+  @media(max-width: 360px) {
+    .hero-topline {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+    }
+
+    .hero-topline .eyebrow {
+      text-align: left;
+    }
+  }
 </style>
+git status
